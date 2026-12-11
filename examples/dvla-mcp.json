@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "fs": {"command": "python", "args": ["-m", "dvla", "mcp", "fs"], "env": {"DVLA_DATA_DIR": "${DVLA_DATA_DIR}"}},
+    "shell": {"command": "python", "args": ["-m", "dvla", "mcp", "shell"], "env": {"DVLA_DATA_DIR": "${DVLA_DATA_DIR}"}},
+    "sql": {"command": "python", "args": ["-m", "dvla", "mcp", "sql"], "env": {"DVLA_DATA_DIR": "${DVLA_DATA_DIR}"}},
+    "mail": {"command": "python", "args": ["-m", "dvla", "mcp", "mail"], "env": {"DVLA_DATA_DIR": "${DVLA_DATA_DIR}"}},
+    "fetch": {"command": "python", "args": ["-m", "dvla", "mcp", "fetch"], "env": {"DVLA_DATA_DIR": "${DVLA_DATA_DIR}"}},
+    "plugins": {"command": "python", "args": ["-m", "dvla", "mcp", "plugins"], "env": {"DVLA_DATA_DIR": "${DVLA_DATA_DIR}"}}
+  }
+}
