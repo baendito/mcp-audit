@@ -4,7 +4,7 @@
 
 **Escáner de seguridad estático + dinámico para servidores MCP. Funciona sin conexión, fija las definiciones de las herramientas en un lockfile para CI y genera SARIF.** Detecta envenenamiento de herramientas (en inglés y en español), *rug pulls*, herramientas con alcance excesivo, transportes abiertos, inyección en la salida de las herramientas y secretos en los mensajes de error. [English version](README.md).
 
-> GIF de demo: pendiente (se grabará con `vhs` o ScreenToGif).
+![Escaneo estático de mcp-audit sobre los seis servidores MCP de DVLA](docs/demo.svg)
 
 ## Inicio rápido (60 s)
 

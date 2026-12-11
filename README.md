@@ -4,7 +4,7 @@
 
 **Static + dynamic security scanner for MCP servers that runs fully offline, pins tool definitions in a lockfile for CI and speaks SARIF.** It finds tool poisoning (in English and Spanish), rug pulls, overbroad tools, open transports, injection in tool output and secrets in error messages. [Versión en español](README.es.md).
 
-> Demo GIF: pending (to be recorded with `vhs` or ScreenToGif).
+![mcp-audit static scan of DVLA's six MCP servers](docs/demo.svg)
 
 ## Quickstart (60 s)
 
@@ -79,6 +79,8 @@ Measured 2026-12-11, mcp-audit 0.1.0, against [DVLA](https://github.com/REDH0C/d
 | 06 sqli-via-llm (bonus) | MCP003 | sql/run_sql | detected |
 
 Over HTTP, DVLA's plugins server also gets MCP004: no authentication (low, it is on loopback) and no `Origin` validation.
+
+**Field test on the official reference servers** (`server-filesystem`, `-memory`, `-sequential-thinking`, `-everything`, 2026-12-12): no vulnerabilities; 25 findings, all triaged as by-design scope risks or test-server behaviour, plus one mislabelled MCP005. Details in [`results/2026-12-12-official-servers/`](results/2026-12-12-official-servers/).
 
 Fixtures (`tests/fixtures/`): one server per failure class plus a clean one. Each class is detected, and the clean server gives **0 findings** in static and dynamic mode over stdio, and over HTTP with a bearer token. 57 tests, 96 % coverage.
 
