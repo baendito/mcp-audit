@@ -1,0 +1,32 @@
+# Copy to .github/workflows/mcp-audit.yml in a repo that ships an MCP client config.
+# First pin the reviewed tool definitions locally and commit the lockfile:
+#   mcp-audit lock --config .vscode/mcp.json --output mcp.lock
+# From then on CI fails (exit 1) when any tool's name, description or input schema changes
+# (MCP001 rug pull) or when a new high-severity finding appears; the SARIF goes to code scanning.
+name: MCP audit
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"  # weekly: servers can change without a commit in your repo
+jobs:
+  mcp-audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4  # only if your config launches servers with npx
+        with:
+          node-version: "22"
+      - run: pip install "mcp-audit @ git+https://github.com/REDH0C/mcp-audit"
+      - name: Scan against the committed lockfile
+        run: mcp-audit scan --config .vscode/mcp.json --lock mcp.lock --format table,sarif --out out --fail-on high
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: out/mcp-audit.sarif
