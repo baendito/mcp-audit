@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v4  # only if your config launches servers with npx
         with:
           node-version: "22"
-      - run: pip install "mcp-audit @ git+https://github.com/REDH0C/mcp-audit"
+      - run: pip install "mcp-audit @ git+https://github.com/baendito/mcp-audit"
       - name: Scan against the committed lockfile
         run: mcp-audit scan --config .vscode/mcp.json --lock mcp.lock --format table,sarif --out out --fail-on high
       - uses: github/codeql-action/upload-sarif@v3

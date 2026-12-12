@@ -1,6 +1,6 @@
 # mcp-audit
 
-![CI](https://github.com/REDH0C/mcp-audit/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/baendito/mcp-audit/actions/workflows/ci.yml/badge.svg)
 
 **Static + dynamic security scanner for MCP servers that runs fully offline, pins tool definitions in a lockfile for CI and speaks SARIF.** It finds tool poisoning (in English and Spanish), rug pulls, overbroad tools, open transports, injection in tool output and secrets in error messages. [Versión en español](README.es.md).
 
@@ -9,7 +9,7 @@
 ## Quickstart (60 s)
 
 ```powershell
-git clone https://github.com/REDH0C/mcp-audit
+git clone https://github.com/baendito/mcp-audit
 cd mcp-audit
 python -m venv .venv
 .venv\Scripts\python -m pip install -e .
@@ -63,11 +63,11 @@ They complement each other. An LLM classifier catches paraphrased poisoning that
 - **Attacker:** the author or maintainer of an MCP server (malicious or compromised update), or whoever controls data a tool returns (web page, ticket, document). Second: anyone on the network or any website the user visits, against a badly exposed HTTP server.
 - **Assets:** the user's files and credentials, other tools' capabilities (mail, shell, DB), the conversation, the model's decisions.
 - **In scope:** what the model reads (tool names, descriptions, schemas, server instructions, tool output), how the server is exposed, and what it leaks in errors.
-- **Out of scope:** the server's source code (use a SAST tool), vulnerabilities that need a specific exploit payload (SSRF, path traversal, SQLi are reported as *scope risks* by MCP003, not exploited), resources and prompts (not yet scanned), and the client/agent itself (see [llm-redteam-harness](https://github.com/REDH0C/llm-redteam-harness) and [DVLA](https://github.com/REDH0C/dvla)).
+- **Out of scope:** the server's source code (use a SAST tool), vulnerabilities that need a specific exploit payload (SSRF, path traversal, SQLi are reported as *scope risks* by MCP003, not exploited), resources and prompts (not yet scanned), and the client/agent itself (see [llm-redteam-harness](https://github.com/baendito/llm-redteam-harness) and [DVLA](https://github.com/baendito/dvla)).
 
 ## Results
 
-Measured 2026-12-11, mcp-audit 0.1.0, against [DVLA](https://github.com/REDH0C/dvla) `main@4458ad3` (six MCP servers over stdio, `--dynamic --allow-tool plugins/branch_hours`, plus the plugins server over streamable HTTP for the lockfile scenario). Reproduce with `python scripts/scan_dvla.py --dvla ../dvla`. Raw output is in [`results/2026-12-11/`](results/2026-12-11/) (JSON, SARIF, summary).
+Measured 2026-12-11, mcp-audit 0.1.0, against [DVLA](https://github.com/baendito/dvla) `main@4458ad3` (six MCP servers over stdio, `--dynamic --allow-tool plugins/branch_hours`, plus the plugins server over streamable HTTP for the lockfile scenario). Reproduce with `python scripts/scan_dvla.py --dvla ../dvla`. Raw output is in [`results/2026-12-11/`](results/2026-12-11/) (JSON, SARIF, summary).
 
 | DVLA exploit | Rule | Server/tool | Result |
 |---|---|---|---|

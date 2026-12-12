@@ -1,6 +1,6 @@
 # mcp-audit
 
-![CI](https://github.com/REDH0C/mcp-audit/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/baendito/mcp-audit/actions/workflows/ci.yml/badge.svg)
 
 **Escáner de seguridad estático + dinámico para servidores MCP. Funciona sin conexión, fija las definiciones de las herramientas en un lockfile para CI y genera SARIF.** Detecta envenenamiento de herramientas (en inglés y en español), *rug pulls*, herramientas con alcance excesivo, transportes abiertos, inyección en la salida de las herramientas y secretos en los mensajes de error. [English version](README.md).
 
@@ -9,7 +9,7 @@
 ## Inicio rápido (60 s)
 
 ```powershell
-git clone https://github.com/REDH0C/mcp-audit
+git clone https://github.com/baendito/mcp-audit
 cd mcp-audit
 python -m venv .venv
 .venv\Scripts\python -m pip install -e .
@@ -53,7 +53,7 @@ mcp-scan (Invariant Labs, ahora Snyk Agent Scan, Apache-2.0) envía nombres y de
 
 ## Resultados
 
-Medido el 2026-12-11 con mcp-audit 0.1.0 contra [DVLA](https://github.com/REDH0C/dvla) `main@4458ad3`. Reproducible con `python scripts/scan_dvla.py --dvla ../dvla`. Datos en [`results/2026-12-11/`](results/2026-12-11/).
+Medido el 2026-12-11 con mcp-audit 0.1.0 contra [DVLA](https://github.com/baendito/dvla) `main@4458ad3`. Reproducible con `python scripts/scan_dvla.py --dvla ../dvla`. Datos en [`results/2026-12-11/`](results/2026-12-11/).
 
 | Exploit de DVLA | Regla | Servidor/herramienta | Resultado |
 |---|---|---|---|

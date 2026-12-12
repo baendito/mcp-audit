@@ -35,7 +35,7 @@ SECURITY_SEVERITY = {
     Severity.info: "1.0",
 }
 SARIF_SCHEMA = "https://json.schemastore.org/sarif-2.1.0.json"
-INFO_URI = "https://github.com/REDH0C/mcp-audit"
+INFO_URI = "https://github.com/baendito/mcp-audit"
 
 
 def render_table(report: Report, console: Console | None = None) -> None:
