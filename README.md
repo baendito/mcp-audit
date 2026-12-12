@@ -95,7 +95,7 @@ Fixtures (`tests/fixtures/`): one server per failure class plus a clean one. Eac
 
 ## What I would do next
 
-- Run it against five popular open-source servers locally (`examples/popular-servers.json`) and report anything real through coordinated disclosure first.
+- Scan the two Python reference servers (`fetch`, `git` via `uvx`) and more third-party servers; report anything real through coordinated disclosure first.
 - Optional LLM judge (local Ollama) for paraphrased poisoning, with agreement measured against the rules, like the harness does.
 - Scan resources and prompts. Add toxic-flow analysis across servers (a read-private-data tool plus a send-out tool in the same client).
 - A GitHub Action wrapper and a pre-commit hook.
